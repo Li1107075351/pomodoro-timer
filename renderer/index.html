@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Title bar -->
+  <div id="title-bar">
+    <div class="title-bar-drag">
+      <span class="title-icon">🍅</span>
+      <span class="title-text">番茄钟</span>
+    </div>
+    <div class="title-bar-controls">
+      <button id="btn-minimize" title="最小化">─</button>
+      <button id="btn-close" title="关闭">✕</button>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div id="app">
+    <!-- Mode selector -->
+    <div id="mode-selector">
+      <button class="mode-btn active" data-mode="work">🍅 专注</button>
+      <button class="mode-btn" data-mode="shortBreak">☕ 短休息</button>
+      <button class="mode-btn" data-mode="longBreak">🌿 长休息</button>
+    </div>
+
+    <!-- Timer circle -->
+    <div id="timer-container">
+      <svg id="timer-svg" viewBox="0 0 280 280">
+        <!-- Background track -->
+        <circle
+          cx="140" cy="140" r="120"
+          fill="none"
+          stroke="#EBE9E4"
+          stroke-width="10"
+          stroke-linecap="round"
+        />
+        <!-- Progress arc -->
+        <circle
+          id="progress-circle"
+          cx="140" cy="140" r="120"
+          fill="none"
+          stroke="var(--progress-color)"
+          stroke-width="10"
+          stroke-linecap="round"
+          stroke-dasharray="753.98"
+          stroke-dashoffset="0"
+          transform="rotate(-90 140 140)"
+        />
+      </svg>
+      <div id="timer-display">
+        <span id="timer-minutes">25</span>
+        <span id="timer-separator">:</span>
+        <span id="timer-seconds">00</span>
+      </div>
+      <div id="timer-label">准备开始</div>
+    </div>
+
+    <!-- Controls -->
+    <div id="controls">
+      <button id="btn-start" class="ctrl-btn primary">▶ 开始</button>
+      <button id="btn-pause" class="ctrl-btn warning" style="display:none;">⏸ 暂停</button>
+      <button id="btn-reset" class="ctrl-btn secondary">↺ 重置</button>
+    </div>
+
+    <!-- Session stats -->
+    <div id="stats">
+      <div class="stat-item">
+        <span class="stat-number" id="stat-sessions">0</span>
+        <span class="stat-label">今日番茄</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="stat-total">0</span>
+        <span class="stat-label">总计番茄</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="stat-streak">0</span>
+        <span class="stat-label">连续天数</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="timer.js"></script>
+</body>
+</html>
